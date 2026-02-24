@@ -1,0 +1,61 @@
+:root{
+  --bg:#04101b; --card:#0b1220; --muted:#9aa9bd; --accent:#34d399;
+  --bubble-in:#09202a; --bubble-out:#15202b; --radius:12px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#e6eef6;background:linear-gradient(180deg,#03101a,#04101b);height:100vh}
+.app{display:flex;gap:12px;padding:12px;height:100%}
+
+/* Sidebar */
+.sidebar{width:320px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.profile{display:flex;gap:12px;align-items:center}
+.avatar{background-size:cover;background-position:center;border-radius:50%}
+.avatar.large{width:64px;height:64px;border:2px solid rgba(255,255,255,0.03)}
+.avatar.medium{width:44px;height:44px}
+.btn{margin-top:8px;padding:6px 10px;border-radius:8px;border:none;background:#1f2937;color:#e6eef6;cursor:pointer}
+.input{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.02);color:inherit;outline:none}
+
+/* Contacts */
+.contacts{list-style:none;margin:0;padding:0;overflow:auto}
+.contact{display:flex;gap:10px;padding:10px;border-radius:10px;align-items:center;cursor:pointer}
+.contact:hover{background:rgba(255,255,255,0.02)}
+.contact .preview{color:var(--muted);font-size:13px}
+
+/* Chat */
+.chat{flex:1;display:flex;flex-direction:column;border-radius:12px;padding:0;background:linear-gradient(180deg,rgba(255,255,255,0.015),rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+.chat-header{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid rgba(255,255,255,0.02)}
+.left{display:flex;gap:12px;align-items:center}
+.meta .username{font-weight:700}
+.chat-status{color:var(--muted);font-size:13px}
+.small{width:220px;margin-left:auto}
+
+/* Messages */
+.messages-wrap{flex:1;padding:12px;position:relative;display:flex;flex-direction:column}
+.messages{overflow:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.msg{max-width:78%;padding:10px 12px;border-radius:12px;background:var(--bubble-in);box-shadow:0 6px 14px rgba(2,6,23,0.45)}
+.msg.out{align-self:flex-end;background:linear-gradient(180deg,var(--bubble-out),rgba(31,41,55,0.7))}
+.msg .time{display:block;font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+.msg img{max-width:220px;border-radius:10px;margin-top:8px}
+
+/* Typing */
+.typing{position:absolute;left:12px;bottom:6px;background:rgba(255,255,255,0.02);padding:8px 12px;border-radius:12px;display:flex;gap:8px;align-items:center;align-self:flex-start}
+.typing.hidden{display:none}
+.typing-dots span{width:8px;height:8px;background:#cbd5e1;border-radius:50%;display:inline-block;animation:dot 1.2s infinite}
+.typing-dots span:nth-child(2){animation-delay:.15s}
+.typing-dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%{transform:translateY(0);opacity:.3}50%{transform:translateY(-6px);opacity:1}100%{transform:translateY(0);opacity:.3}}
+
+/* Composer */
+.composer{padding:12px;border-top:1px solid rgba(255,255,255,0.02);display:flex;flex-direction:column;gap:8px;position:relative}
+#message-input,#message-input:focus{outline:none;border-radius:10px;padding:10px;border:1px solid rgba(255,255,255,0.03);background:rgba(255,255,255,0.02);color:inherit;resize:none;min-height:44px}
+.controls{display:flex;gap:8px;align-items:center;margin-top:8px}
+.icon-btn{padding:8px;border-radius:8px;border:none;background:#0f1724;color:inherit;cursor:pointer}
+.send-btn{padding:8px 12px;border-radius:8px;border:none;background:var(--accent);color:#062024;font-weight:700;cursor:pointer}
+.hint{font-size:12px;color:var(--muted)}
+
+/* Emoji panel (sidebar at left of composer) */
+.emoji-panel{position:absolute;left:12px;bottom:72px;width:340px;max-height:360px;background:rgba(255,255,255,0.02);border-radius:12px;padding:8px;box-shadow:0 10px 30px rgba(2,6,23,0.6);display:none;z-index:60}
+.emoji-panel.show{display:block}
+
+/* responsive */
+@media (max-width:900px){.app{flex-direction:column}.sidebar{width:100%;order:2}.chat{order:1}}

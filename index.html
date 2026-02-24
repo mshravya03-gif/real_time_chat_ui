@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Real-Time Chat UI — Emoji Sidebar</title>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Libraries -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-scrollTo/2.1.3/jquery.scrollTo.min.js"></script>
+  <!-- emoji-picker-element web component -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1/index.js"></script>
+</head>
+<body>
+  <div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="profile">
+        <div id="my-pfp" class="avatar large" style="background-image:url('https://i.pravatar.cc/100?img=68')"></div>
+        <div class="profile-info">
+          <div class="name">You</div>
+          <div class="status"><span class="dot online"></span> Online</div>
+          <button id="change-pfp-btn" class="btn">Change Photo</button>
+          <input id="pfp-picker" type="file" accept="image/*" style="display:none">
+        </div>
+      </div>
+
+      <input id="contact-search" class="input" placeholder="Search contacts/messages...">
+      <ul id="contacts" class="contacts"></ul>
+    </aside>
+
+    <!-- Chat -->
+    <main class="chat">
+      <header class="chat-header">
+        <div class="left">
+          <div id="chat-avatar" class="avatar medium" style="background-image:url('https://i.pravatar.cc/100?img=5')"></div>
+          <div class="meta">
+            <div id="chat-username" class="username">Select a contact</div>
+            <div id="chat-status" class="chat-status"><span class="dot offline"></span> Offline</div>
+          </div>
+        </div>
+        <input id="message-search" class="input small" placeholder="Search in messages...">
+      </header>
+
+      <section class="messages-wrap">
+        <div id="messages" class="messages" role="log" aria-live="polite"></div>
+
+        <div id="typing-indicator" class="typing hidden">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+          <div class="typing-text">Typing…</div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <div class="emoji-panel" id="emoji-panel" aria-hidden="true">
+          <emoji-picker id="emoji-picker" ></emoji-picker>
+        </div>
+
+        <textarea id="message-input" placeholder="Write a message…" rows="1"></textarea>
+        <div class="controls">
+          <button id="toggle-emoji" class="icon-btn" title="Open emoji panel">😀</button>
+          <input id="img-input" type="file" accept="image/*" style="display:none">
+          <button id="img-btn" class="icon-btn" title="Send image">📷</button>
+          <button id="send-btn" class="send-btn">Send</button>
+        </div>
+
+        <div class="hint">Press Enter to send — drafts & history persist</div>
+      </footer>
+    </main>
+  </div>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
